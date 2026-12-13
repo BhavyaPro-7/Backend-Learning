@@ -1,0 +1,17 @@
+{
+  "name": "04_npm",
+  "version": "1.0.0",
+  "description": "",
+  "license": "ISC",
+  "author": "Bhavya kothari",
+  "type": "commonjs",
+  "main": "jokes.js",
+  "scripts": {
+    "start": "node jokes.js",
+    "chacha": "echo\"Vastegenna Huiiiyehh\" ",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "dependencies": {
+    "one-liner-joke": "^1.2.2"
+  }
+}

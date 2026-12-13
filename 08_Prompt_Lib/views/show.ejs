@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= filename.replace(".txt", "").replace(/([a-z])([A-Z])/g, "$1 $2") %> — Prompt Library</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            background-color: #141416;
+            color: #f3f4f6;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            padding: 3rem 1.5rem;
+        }
+
+        .page-wrapper {
+            max-width: 820px;
+            margin: 0 auto;
+        }
+
+        .top-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            margin-bottom: 1.75rem;
+            flex-wrap: wrap;
+        }
+
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            text-decoration: none;
+            color: #93c5fd;
+            background-color: #1c1c21;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            font-size: 0.95rem;
+            font-weight: 600;
+            padding: 0.65rem 1.1rem;
+            border-radius: 10px;
+            transition: background-color 0.2s ease, color 0.2s ease, transform 0.15s ease;
+        }
+
+        .back-link:hover {
+            background-color: #27272e;
+            color: #ffffff;
+            transform: translateX(-2px);
+        }
+
+        .top-actions {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .copy-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            background-color: #2563eb;
+            color: #ffffff;
+            border: none;
+            font-family: inherit;
+            font-size: 0.92rem;
+            font-weight: 600;
+            padding: 0.65rem 1.15rem;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: background-color 0.2s ease, transform 0.15s ease;
+        }
+
+        .copy-btn:hover {
+            background-color: #1d4ed8;
+            transform: translateY(-1px);
+        }
+
+        .edit-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            text-decoration: none;
+            background-color: #212126;
+            color: #ef4444;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            font-size: 0.92rem;
+            font-weight: 600;
+            padding: 0.65rem 1.1rem;
+            border-radius: 10px;
+            transition: background-color 0.2s ease, border-color 0.2s ease;
+        }
+
+        .edit-link:hover {
+            background-color: #2c2c34;
+            border-color: rgba(239, 68, 68, 0.35);
+        }
+
+        .container {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            gap: 1.25rem;
+            background-color: #212126;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            padding: 2.25rem;
+            border-radius: 18px;
+            overflow: hidden;
+            box-shadow: 0 20px 45px rgba(0, 0, 0, 0.4);
+        }
+
+        .container h1 {
+            position: relative;
+            z-index: 1;
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            line-height: 1.15;
+            letter-spacing: -0.02em;
+            color: #ffffff;
+            word-break: break-word;
+        }
+
+        .container p {
+            position: relative;
+            z-index: 1;
+            color: #d4d4d8;
+            font-size: 1.05rem;
+            line-height: 1.75;
+            white-space: pre-wrap;
+            word-break: break-word;
+        }
+    </style>
+</head>
+<body>
+    <div class="page-wrapper">
+        <div class="top-bar">
+            <a href="/" class="back-link">
+                <span aria-hidden="true">&larr;</span>
+                <span>Go back to Home</span>
+            </a>
+
+            <div class="top-actions">
+                <button type="button" class="copy-btn" id="copyBtn" onclick="copyPrompt()">
+                    <span id="copyIcon">&#128203;</span>
+                    <span id="copyText">Copy Prompt</span>
+                </button>
+                <a href="/edit/<%= encodeURIComponent(filename+".txt") %>" class="edit-link">
+                    <span>&#9998;</span>
+                    <span>Edit</span>
+                </a>
+            </div>
+        </div>
+
+        <div class="container">
+            <h1><%= filename.replace(".txt", "").replace(/([a-z])([A-Z])/g, "$1 $2") %></h1>
+            <p id="promptContent"><%= filedata %></p>
+        </div>
+    </div>
+
+    <script>
+        function copyPrompt() {
+            const text = document.getElementById("promptContent").innerText;
+            const copyText = document.getElementById("copyText");
+            const copyIcon = document.getElementById("copyIcon");
+
+            navigator.clipboard.writeText(text).then(() => {
+                copyIcon.innerHTML = "&#10003;";
+                copyText.textContent = "Copied!";
+                setTimeout(() => {
+                    copyIcon.innerHTML = "&#128203;";
+                    copyText.textContent = "Copy Prompt";
+                }, 1800);
+            });
+        }
+    </script>
+</body>
+</html>
